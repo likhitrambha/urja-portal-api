@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Real environment file - never commit this
+.env
+
+# Log files — keep the directory but not the files
+logs/*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db

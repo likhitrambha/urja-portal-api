@@ -1,0 +1,92 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Flock Energy — Urja Meter Ops API",
+    "version": "1.0.0",
+    "description": "A clean REST API wrapper over the legacy Urja Meter Ops portal. Handles session management, auto-login, and HTML parsing internally — downstream consumers just call standard REST endpoints.",
+    "contact": {
+      "name": "Flock Energy",
+      "url": "https://flockenergy.tech"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Local development server"
+    }
+  ],
+  "components": {
+    "schemas": {
+      "Meter": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "J100001"
+          },
+          "serialNumber": {
+            "type": "string",
+            "example": "SN-20240101-001"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE",
+              "FAULTY",
+              "UNKNOWN"
+            ],
+            "example": "ACTIVE"
+          },
+          "location": {
+            "type": "string",
+            "example": "12, MG Road, Bengaluru"
+          },
+          "phase": {
+            "type": "string",
+            "example": "Single"
+          },
+          "type": {
+            "type": "string",
+            "example": "Smart"
+          },
+          "installDate": {
+            "type": "string",
+            "format": "date",
+            "example": "2023-06-15"
+          }
+        }
+      },
+      "ConsumptionReading": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-01-15T10:30:00Z"
+          },
+          "kwh": {
+            "type": "number",
+            "format": "float",
+            "example": 124.5
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Auth",
+      "description": "Session and authentication management"
+    },
+    {
+      "name": "Meters",
+      "description": "Smart meter data"
+    },
+    {
+      "name": "Hierarchy",
+      "description": "Network hierarchy"
+    }
+  ],
+  "paths": {}
+}

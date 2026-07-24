@@ -1,0 +1,2 @@
+This directory is created automatically by Winston.
+The actual log files (.log) are excluded from git via .gitignore.
